@@ -98,4 +98,9 @@ def test_the_framework_pyproject_depends_on_no_project() -> None:
     sources = PYPROJECT.get("tool", {}).get("uv", {}).get("sources", {})
 
     assert [d for d in DECLARED if FORBIDDEN_WORDS.search(d)] == []
-    assert sources == {}
+    # Index pins (torch from the CUDA index) are fine; a path or workspace
+    # source would tie the ML Framework to a checkout beside it.
+    local = {
+        name: src for name, src in sources.items() if {"path", "workspace"} & set(src)
+    }
+    assert local == {}

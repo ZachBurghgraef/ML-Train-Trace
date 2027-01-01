@@ -26,8 +26,6 @@ dependencies = [
 
 [dependency-groups]
 # Tools for working on the ML Framework itself (tests, lint), not for using it.
-# The same versions as the workspace root's dev group, so the lock is unchanged
-# while the two share a repo.
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
@@ -36,6 +34,18 @@ dev = [
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
 build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
