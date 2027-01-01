@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from ml_framework.manifest import (
+from ml_train_trace.manifest import (
     canonical_order,
     effective_groups,
     groups_with_several,

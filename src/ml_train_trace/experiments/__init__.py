@@ -6,14 +6,14 @@ of a declared Experiment forward before anything is trained; `run` runs its
 Study and registers its Candidate (ADR 0003).
 """
 
-from ml_framework.experiments.bootstrap import ConfidenceInterval, group_bootstrap
-from ml_framework.experiments.check import (
+from ml_train_trace.experiments.bootstrap import ConfidenceInterval, group_bootstrap
+from ml_train_trace.experiments.check import (
     CheckError,
     CheckResult,
     check,
     smoke_check,
 )
-from ml_framework.experiments.declaration import (
+from ml_train_trace.experiments.declaration import (
     DECLARATION_NAME,
     ChoiceBounds,
     CrossValidation,
@@ -26,7 +26,7 @@ from ml_framework.experiments.declaration import (
     load_declaration,
     metric_choice,
 )
-from ml_framework.experiments.pipeline import (
+from ml_train_trace.experiments.pipeline import (
     AugmentationStage,
     AugmentationTransform,
     DataPipelineDeclaration,
@@ -35,7 +35,7 @@ from ml_framework.experiments.pipeline import (
     NormalizeStage,
     ResizeStage,
 )
-from ml_framework.experiments.runner import (
+from ml_train_trace.experiments.runner import (
     Bootstrap,
     NoCandidateError,
     Registration,

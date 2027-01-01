@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from ml_framework.experiments import ConfidenceInterval, group_bootstrap
+from ml_train_trace.experiments import ConfidenceInterval, group_bootstrap
 
 # Three Groups of sizes 1, 2 and 3; example i's value is its Group's number.
 GROUPS = ["a", "b", "b", "c", "c", "c"]

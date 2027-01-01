@@ -9,7 +9,7 @@ import pytest
 from mlflow import MlflowClient
 from torch import nn
 
-from ml_framework.architectures import (
+from ml_train_trace.architectures import (
     ARCHITECTURES,
     Architecture,
     Choice,
@@ -17,7 +17,7 @@ from ml_framework.architectures import (
     SearchSpace,
     load_architectures,
 )
-from ml_framework.experiments import (
+from ml_train_trace.experiments import (
     CheckError,
     CheckResult,
     ChoiceBounds,
@@ -33,11 +33,11 @@ from ml_framework.experiments import (
     check,
     smoke_check,
 )
-from ml_framework.item_store import store_item
-from ml_framework.profile import SetName, SplitStrategy, Unit
-from ml_framework.project_store import ProjectStore
-from ml_framework.testing import write_noise_images
-from ml_framework.variants import DatasetVariant, VariantSpec, VariantStoreError
+from ml_train_trace.item_store import store_item
+from ml_train_trace.profile import SetName, SplitStrategy, Unit
+from ml_train_trace.project_store import ProjectStore
+from ml_train_trace.testing import write_noise_images
+from ml_train_trace.variants import DatasetVariant, VariantSpec, VariantStoreError
 
 load_architectures()  # registers baseline_cnn
 CLASSES = ("a", "b")

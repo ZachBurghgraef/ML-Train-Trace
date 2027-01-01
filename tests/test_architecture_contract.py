@@ -1,7 +1,7 @@
 """The Architecture contract: each Architecture runs on its own example input.
 
 The contract is parametrized by the registry, so an Architecture added to the
-ML Framework is held to it here with no test of its own.
+ML Train Trace is held to it here with no test of its own.
 """
 
 from typing import ClassVar
@@ -10,7 +10,7 @@ import pytest
 import torch
 from torch import nn
 
-from ml_framework.architectures import (
+from ml_train_trace.architectures import (
     ARCHITECTURES,
     Architecture,
     Choice,
@@ -18,8 +18,8 @@ from ml_framework.architectures import (
     SearchSpace,
     load_architectures,
 )
-from ml_framework.profile import Unit
-from ml_framework.testing.architectures import (
+from ml_train_trace.profile import Unit
+from ml_train_trace.testing.architectures import (
     assert_architecture_contract,
     sample_search_space,
 )

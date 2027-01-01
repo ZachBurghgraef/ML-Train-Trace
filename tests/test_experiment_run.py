@@ -22,10 +22,10 @@ from mlflow import MlflowClient
 from mlflow.entities import Run
 from torch import nn
 
-from ml_framework.architectures import baseline_cnn, load_architectures
-from ml_framework.architectures.baseline_cnn import BaselineCNN
-from ml_framework.datasets import LazyImageDataset
-from ml_framework.experiments import (
+from ml_train_trace.architectures import baseline_cnn, load_architectures
+from ml_train_trace.architectures.baseline_cnn import BaselineCNN
+from ml_train_trace.datasets import LazyImageDataset
+from ml_train_trace.experiments import (
     AugmentationStage,
     Bootstrap,
     ChoiceBounds,
@@ -46,23 +46,23 @@ from ml_framework.experiments import (
     run,
     source_tags,
 )
-from ml_framework.experiments import runner as run_module
-from ml_framework.item_store import store_item
-from ml_framework.profile import SetName, SplitStrategy, Unit
-from ml_framework.project_store import ProjectStore
-from ml_framework.splits import SplitError
-from ml_framework.testing import write_noise_images
-from ml_framework.training.components import (
+from ml_train_trace.experiments import runner as run_module
+from ml_train_trace.item_store import store_item
+from ml_train_trace.profile import SetName, SplitStrategy, Unit
+from ml_train_trace.project_store import ProjectStore
+from ml_train_trace.splits import SplitError
+from ml_train_trace.testing import write_noise_images
+from ml_train_trace.training.components import (
     TrainingComponents,
     adamw,
     bce_with_logits,
     binary_classification_metrics,
 )
-from ml_framework.variants import DatasetVariant, FinalizedVariantError, VariantSpec
+from ml_train_trace.variants import DatasetVariant, FinalizedVariantError, VariantSpec
 
 load_architectures()  # registers baseline_cnn
 # The module, which the package's `check` function shadows.
-check_module = importlib.import_module("ml_framework.experiments.check")
+check_module = importlib.import_module("ml_train_trace.experiments.check")
 CLASSES = ("a", "b")
 COMPONENTS = TrainingComponents(
     loss=bce_with_logits(), optimizer=adamw(), metrics=binary_classification_metrics()
@@ -924,13 +924,13 @@ def _candidate_predicts(result: StudyResult, batch: torch.Tensor) -> np.ndarray:
 
 
 # Predicts with a registered Candidate's folder in a fresh interpreter, through
-# onnxruntime alone or through mlflow.pyfunc. Importing the ML Framework,
+# onnxruntime alone or through mlflow.pyfunc. Importing ML Train Trace,
 # torch, Lightning or onnx fails (and mlflow too, for onnxruntime), and numpy
 # reads and writes with pickling off.
 _ISOLATED = """
 import pathlib, sys
 how, model, folder = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
-blocked = ["ml_framework", "torch", "lightning", "onnx", "optuna"]
+blocked = ["ml_train_trace", "torch", "lightning", "onnx", "optuna"]
 if how == "onnxruntime":
     blocked.append("mlflow")
 for name in blocked:
@@ -981,7 +981,7 @@ def test_the_registered_candidate_predicts_as_the_candidate_does(
     tmp_path: pathlib.Path,
     size: int,
 ) -> None:
-    """Through mlflow.pyfunc, and onnxruntime with no ML Framework, at any size."""
+    """Through mlflow.pyfunc, and onnxruntime with no ML Train Trace, at any size."""
     stores, result = study
     store = stores[0]
     batch = _test_batch(stores, size)

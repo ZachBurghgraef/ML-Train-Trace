@@ -1,8 +1,8 @@
 """Validation plans: a Split Strategy's shares and the cross-validation `k`, together.
 
 A Dataset Variant fixes the shares when it is built; an Experiment declaration
-chooses `k` (or no cross-validation). Both are a person's choices. The ML
-Framework only recommends: a 70/10/20 Split (70:10 of the remaining Waves,
+chooses `k` (or no cross-validation). Both are a person's choices. ML Train Trace only
+recommends: a 70/10/20 Split (70:10 of the remaining Waves,
 with a Holdout) when a variant is built, and, once a `k` is declared, the one
 that splits the non-Test examples Training:Validation as the Split Strategy
 did. It refuses only what can't run at all.
@@ -18,7 +18,7 @@ from fractions import Fraction
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ml_framework.profile import SetName, SplitStrategy
+from ml_train_trace.profile import SetName, SplitStrategy
 
 # Recommended when nothing else suggests a `k`, and the default of a declared
 # cross-validation.

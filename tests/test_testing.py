@@ -5,7 +5,7 @@ import pathlib
 
 from PIL import Image
 
-from ml_framework.testing import (
+from ml_train_trace.testing import (
     paths_per_folder,
     quarantine_path,
     quarantined_contents,

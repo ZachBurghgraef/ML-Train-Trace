@@ -13,12 +13,12 @@ import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, model_validator
 
-from ml_framework.diversity import (
+from ml_train_trace.diversity import (
     effective_sample_size_from_icc,
     intraclass_correlation,
     vendi_score,
 )
-from ml_framework.manifest import (
+from ml_train_trace.manifest import (
     effective_groups,
     groups_with_several,
     leaking_groups,

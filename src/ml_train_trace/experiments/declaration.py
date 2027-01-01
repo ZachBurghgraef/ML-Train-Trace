@@ -16,7 +16,7 @@ whether it is finalized and whether its Split Strategy and the declared `k`
 can run at all, is checked by `ExperimentDeclaration.validate_variant`, which
 returns advice (a recommended `k`) without enforcing it.
 
-The ML Framework can't know a Project's Architectures or metrics, so a Project
+ML Train Trace can't know a Project's Architectures or metrics, so a Project
 subclasses `ExperimentDeclaration` and `StudySettings`, narrowing
 `architecture` to the enum `architecture_choice` builds from its registry,
 and the Study's metrics to the one `metric_choice` builds from its metric set.
@@ -35,17 +35,17 @@ from pydantic import (
     model_validator,
 )
 
-from ml_framework.architectures import (
+from ml_train_trace.architectures import (
     ARCHITECTURES,
     Architecture,
     Choice,
     FloatRange,
     SearchSpace,
 )
-from ml_framework.experiments.pipeline import DataPipelineDeclaration, Declared
-from ml_framework.training.components import MetricSet
-from ml_framework.validation_plan import DEFAULT_K, ValidationPlan
-from ml_framework.variants import DatasetVariant
+from ml_train_trace.experiments.pipeline import DataPipelineDeclaration, Declared
+from ml_train_trace.training.components import MetricSet
+from ml_train_trace.validation_plan import DEFAULT_K, ValidationPlan
+from ml_train_trace.variants import DatasetVariant
 
 # The module-level name a declaration file binds its Experiment declaration to.
 DECLARATION_NAME = "EXPERIMENT"

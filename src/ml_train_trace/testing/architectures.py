@@ -16,7 +16,7 @@ from typing import Any
 import optuna
 import torch
 
-from ml_framework.architectures import Architecture, SearchSpace
+from ml_train_trace.architectures import Architecture, SearchSpace
 
 # How many points of an Architecture's default Search Space the contract builds.
 CONTRACT_POINTS = 5

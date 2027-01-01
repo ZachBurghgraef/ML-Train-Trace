@@ -4,9 +4,9 @@ import optuna
 import pytest
 import torch
 
-from ml_framework.architectures import baseline_cnn
-from ml_framework.architectures.baseline_cnn import BaselineCNN
-from ml_framework.pipelines import (
+from ml_train_trace.architectures import baseline_cnn
+from ml_train_trace.architectures.baseline_cnn import BaselineCNN
+from ml_train_trace.pipelines import (
     Channels,
     DataPipeline,
     ImageShape,
@@ -15,7 +15,7 @@ from ml_framework.pipelines import (
     normalize,
     resize,
 )
-from ml_framework.profile import Unit
+from ml_train_trace.profile import Unit
 
 SMALL = (1, 16, 24)
 

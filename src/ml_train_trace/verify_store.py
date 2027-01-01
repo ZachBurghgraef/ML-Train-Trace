@@ -2,7 +2,7 @@
 
 `verify_store` re-hashes every stored Item and compares it with its name.
 
-Usage: python -m ml_framework.verify_store STORE_ROOT [--manifest CSV]
+Usage: python -m ml_train_trace.verify_store STORE_ROOT [--manifest CSV]
 
 `--manifest` names a CSV with a `file_hash` column, such as a saved Manifest.
 Exits 0 when every stored Item is intact and every hash in the CSV has one, 1
@@ -21,7 +21,7 @@ import sys
 from collections.abc import Callable, Iterable, Sequence
 from typing import Any, NamedTuple
 
-from ml_framework.item_store import (
+from ml_train_trace.item_store import (
     PARTIAL_SUFFIX,
     entry_kind,
     holds_hash,
@@ -199,7 +199,7 @@ _OUTPUT: tuple[tuple[str, str, Callable[[Any], str]], ...] = (
 def main(argv: Sequence[str] | None = None) -> int:
     """Verify the Item Store named in `argv`, print the report, return the status."""
     parser = argparse.ArgumentParser(
-        prog="python -m ml_framework.verify_store",
+        prog="python -m ml_train_trace.verify_store",
         description="Re-hash every stored Item and report what is wrong.",
     )
     parser.add_argument("store_root", type=pathlib.Path, help="the Item Store's root")

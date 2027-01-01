@@ -4,8 +4,8 @@ from fractions import Fraction
 
 import pytest
 
-from ml_framework.profile import SetName, SplitStrategy
-from ml_framework.validation_plan import (
+from ml_train_trace.profile import SetName, SplitStrategy
+from ml_train_trace.validation_plan import (
     DEFAULT_K,
     RECOMMENDED_HOLDOUT_SPLIT,
     RECOMMENDED_SPLIT,

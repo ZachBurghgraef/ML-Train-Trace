@@ -1,12 +1,12 @@
-# ML Framework
+# ML Train Trace
 
-The **Project**-independent machinery that Projects plug into: it stores **Items**, versions **Dataset Variants** and runs **Experiments**. Each **Project** keeps its own glossary for its own data and maps its terms onto these.
+The **Project**-independent machinery that Projects plug into: it stores **Items**, versions **Dataset Variants** and runs **Experiments**, so any trained model can be traced back to the exact data and choices that made it. Each **Project** keeps its own glossary for its own data and maps its terms onto these.
 
-## Framework
+## Storage
 
-**ML Framework**:
-The **Project**-independent machinery for storing data, versioning **Dataset Variants** and running **Experiments**. **Projects** plug into it; it never names any one **Project**'s data.
-_Avoid_: ML server, ML system, pipeline, platform
+**ML Train Trace**:
+The **Project**-independent machinery for storing data, versioning **Dataset Variants** and running **Experiments**, so that every trained model traces back through its run to the **Dataset Variant**, **Manifest** and **Items** it came from. **Projects** plug into it; it never names any one **Project**'s data. It was called the **ML Framework** until ADR 0008, and ADRs 0001–0007 still use that name.
+_Avoid_: ML Framework (old name), the Framework, ML server, ML system, pipeline, platform
 
 **Item**:
 One stored data file that a **Dataset Variant** is built from, such as one image or one measurement file.
@@ -95,7 +95,7 @@ The **Waves** a **Project** names to form a **Split**'s **Test set**, instead of
 _Avoid_: fresh data, new-data set, a fourth set
 
 **Split Strategy**:
-The shape of a **Split**: each set's share, such as 70/10/20 or 60/20/20, or, with a **Holdout** giving the **Test set**, only the **Training set** and **Validation set** shares, such as 70:10. It is always chosen by a person; the **ML Framework** only recommends. Training a neural network takes a **Split Strategy** with a **Validation set** share: cross-validation is not offered for it (ADR 0007), so no **Fold** count is recommended or accepted. It stays for classical models, once the **ML Framework** supports them. The **Dataset Profile** says which shapes give every label enough examples, counted in the variant's **Unit**, in every set.
+The shape of a **Split**: each set's share, such as 70/10/20 or 60/20/20, or, with a **Holdout** giving the **Test set**, only the **Training set** and **Validation set** shares, such as 70:10. It is always chosen by a person; **ML Train Trace** only recommends. Training a neural network takes a **Split Strategy** with a **Validation set** share: cross-validation is not offered for it (ADR 0007), so no **Fold** count is recommended or accepted. It stays for classical models, once **ML Train Trace** supports them. The **Dataset Profile** says which shapes give every label enough examples, counted in the variant's **Unit**, in every set.
 _Avoid_: split config, fold setup
 
 **Dataset Profile**:
@@ -129,11 +129,11 @@ _Avoid_: transform, distortion
 ## Modeling
 
 **Project**:
-A research question worked on through many **Experiments**. It plugs its own data and choices into the **ML Framework**. **Experiments** are compared and a **Champion** is chosen at this level.
+A research question worked on through many **Experiments**. It plugs its own data and choices into **ML Train Trace**. **Experiments** are compared and a **Champion** is chosen at this level.
 _Avoid_: application, workspace, MLflow experiment
 
 **Architecture**:
-A distinct model family, such as a U-Net versus a PSPNet. It takes its input shape from the **Data Pipeline** and declares its own **Search Space**, and whether it is a neural network. Every **Architecture** today is a network family; a classical model, one that is not a neural network, would be an **Architecture** too once the **ML Framework** supports one (ADR 0007). Adding or repeating layers of the same family changes a hyperparameter, not the **Architecture**.
+A distinct model family, such as a U-Net versus a PSPNet. It takes its input shape from the **Data Pipeline** and declares its own **Search Space**, and whether it is a neural network. Every **Architecture** today is a network family; a classical model, one that is not a neural network, would be an **Architecture** too once **ML Train Trace** supports one (ADR 0007). Adding or repeating layers of the same family changes a hyperparameter, not the **Architecture**.
 _Avoid_: net, model (when the untrained design is meant)
 
 **Search Space**:

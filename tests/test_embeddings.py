@@ -10,8 +10,8 @@ import pathlib
 import numpy as np
 import torch
 
-from ml_framework.embeddings import embed_images
-from ml_framework.testing import paths_per_folder, write_noise_images
+from ml_train_trace.embeddings import embed_images
+from ml_train_trace.testing import paths_per_folder, write_noise_images
 
 # A ResNet-18 with its classifier removed gives 512 features per image.
 RESNET18_FEATURES = 512

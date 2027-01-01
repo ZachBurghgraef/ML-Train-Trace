@@ -1,11 +1,11 @@
-"""Fixtures shared by the ML Framework's tests."""
+"""Fixtures shared by ML Train Trace's tests."""
 
 from collections.abc import Iterator
 
 import pytest
 
-from ml_framework.architectures import ARCHITECTURES
-from ml_framework.architectures.baseline_cnn import BaselineCNN
+from ml_train_trace.architectures import ARCHITECTURES
+from ml_train_trace.architectures.baseline_cnn import BaselineCNN
 
 
 class ClassicalStandIn(BaselineCNN):

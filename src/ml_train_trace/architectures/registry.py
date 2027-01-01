@@ -2,7 +2,7 @@
 
 `@register_architecture` on an Architecture class adds it. A decorator runs only
 when its module is imported, so `load_architectures(package)` first imports
-every module of the ML Framework's Architectures and of a Project's `package`.
+every module of ML Train Trace's Architectures and of a Project's `package`.
 `unregistered_architectures(package)` finds any Architecture defined in a
 package whose decorator was forgotten.
 """
@@ -12,7 +12,7 @@ import inspect
 import pkgutil
 from types import ModuleType
 
-from ml_framework.architectures.base import Architecture
+from ml_train_trace.architectures.base import Architecture
 
 ARCHITECTURES: dict[str, type[Architecture]] = {}
 
@@ -68,16 +68,16 @@ def _modules(package: ModuleType) -> list[ModuleType]:
 def load_architectures(
     package: ModuleType | None = None,
 ) -> dict[str, type[Architecture]]:
-    """Import every module of the ML Framework's Architectures and of `package`.
+    """Import every module of ML Train Trace's Architectures and of `package`.
 
     A Project with Architectures of its own passes its package. Importing runs
     each module's `@register_architecture`, so an Architecture in a module
     nothing else imports is registered too, and the result does not depend on
     what was imported before. Return the registry, by name.
     """
-    import ml_framework.architectures  # noqa: PLC0415 (this module's own package)
+    import ml_train_trace.architectures  # noqa: PLC0415 (this module's own package)
 
-    _modules(ml_framework.architectures)
+    _modules(ml_train_trace.architectures)
     if package is not None:
         _modules(package)
     return dict(ARCHITECTURES)

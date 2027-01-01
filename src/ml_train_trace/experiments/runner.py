@@ -39,7 +39,7 @@ declaration keeps them. Every Trial's run record stays.
 How the Study runs (seed, determinism, sampler, pruner, bootstrap, source
 tags, accelerator, workers, extra Trainer settings, and how long a
 cross-validated Candidate retrains) is the Project's choice,
-passed as `RunOptions`; the Framework sets none of the policy. Every run logs
+passed as `RunOptions`; ML Train Trace sets none of the policy. Every run logs
 its seed and whether it trained deterministically, and is tagged
 `reproducible`: `true` only if training again from its seed, with the same
 software on the same device (its `torch_version`, `cuda_version`,
@@ -77,16 +77,16 @@ from optuna.trial import TrialState
 from optuna_integration import PyTorchLightningPruningCallback
 from torch.utils.data import ConcatDataset, DataLoader, Dataset
 
-from ml_framework.experiments.bootstrap import ConfidenceInterval, group_bootstrap
-from ml_framework.experiments.check import check
-from ml_framework.experiments.declaration import ExperimentDeclaration
-from ml_framework.manifest import effective_groups
-from ml_framework.pipelines import BuiltPipeline, DataPipeline, StageKind
-from ml_framework.profile import SetName
-from ml_framework.project_store import ProjectStore
-from ml_framework.tracking import terminating
-from ml_framework.training.components import TrainingComponents
-from ml_framework.variants import (
+from ml_train_trace.experiments.bootstrap import ConfidenceInterval, group_bootstrap
+from ml_train_trace.experiments.check import check
+from ml_train_trace.experiments.declaration import ExperimentDeclaration
+from ml_train_trace.manifest import effective_groups
+from ml_train_trace.pipelines import BuiltPipeline, DataPipeline, StageKind
+from ml_train_trace.profile import SetName
+from ml_train_trace.project_store import ProjectStore
+from ml_train_trace.tracking import terminating
+from ml_train_trace.training.components import TrainingComponents
+from ml_train_trace.variants import (
     RUN_TYPE_TAG,
     DatasetVariant,
     VariantStoreError,
@@ -1040,7 +1040,7 @@ def _register(
 
     The Architecture is rebuilt from `checkpoint` without the Training
     Components and exported to ONNX with a dynamic batch axis, so any ONNX
-    runtime loads it for any batch size: no pickle, no ML Framework. Its
+    runtime loads it for any batch size: no pickle, no ML Train Trace. Its
     signature comes from one real Test set Item; its environment, input
     example and execution providers are as the Project's `Registration`
     says. The registered model is named after the Experiment; each Study adds a

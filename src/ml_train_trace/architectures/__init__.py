@@ -5,15 +5,15 @@ outputs; the Project injects how it is trained. Adding one takes a new module
 and `@register_architecture` on its class; `load_architectures()` finds it.
 """
 
-from ml_framework.architectures.base import TRAINING_KEYS, Architecture
-from ml_framework.architectures.registry import (
+from ml_train_trace.architectures.base import TRAINING_KEYS, Architecture
+from ml_train_trace.architectures.registry import (
     ARCHITECTURES,
     DuplicateArchitectureError,
     load_architectures,
     register_architecture,
     unregistered_architectures,
 )
-from ml_framework.architectures.search_space import Choice, FloatRange, SearchSpace
+from ml_train_trace.architectures.search_space import Choice, FloatRange, SearchSpace
 
 __all__ = [
     "ARCHITECTURES",

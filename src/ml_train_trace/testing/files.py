@@ -63,7 +63,7 @@ def snapshot_files(root: pathlib.Path) -> dict[pathlib.Path, tuple[bytes, int]]:
 def stored_path(root: pathlib.Path, file_hash: str, suffix: str) -> pathlib.Path:
     """Return where an Item Store at `root` keeps the Item with this hash and suffix.
 
-    Written out here, not taken from `ml_framework.item_store`, so a test using
+    Written out here, not taken from `ml_train_trace.item_store`, so a test using
     it checks the store's layout instead of repeating it.
     """
     return root / file_hash[:2] / f"{file_hash}{suffix}"

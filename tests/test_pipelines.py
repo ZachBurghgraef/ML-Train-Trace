@@ -11,8 +11,8 @@ import pytest
 import torch
 from torch.utils.data import DataLoader
 
-from ml_framework.datasets import LazyImageDataset
-from ml_framework.pipelines import (
+from ml_train_trace.datasets import LazyImageDataset
+from ml_train_trace.pipelines import (
     Channels,
     DataPipeline,
     ImageShape,
@@ -23,7 +23,7 @@ from ml_framework.pipelines import (
     normalize,
     resize,
 )
-from ml_framework.testing import write_noise_images
+from ml_train_trace.testing import write_noise_images
 
 
 def test_the_output_shape_comes_from_the_preprocessing_stages() -> None:

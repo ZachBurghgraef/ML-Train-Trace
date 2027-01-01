@@ -1,6 +1,6 @@
 """Data Pipeline declarations: the Pipeline Stages an Experiment chooses, as data.
 
-Each Pipeline Stage of `ml_framework.pipelines` has a declaration, told apart
+Each Pipeline Stage of `ml_train_trace.pipelines` has a declaration, told apart
 by its `stage` literal, so a declaration names its stages and their params
 in JSON and an editor can autocomplete them. `DataPipelineDeclaration.build()`
 returns the `DataPipeline` those stages make. Declaring needs no data: the
@@ -14,7 +14,7 @@ from typing import Annotated, Literal
 import albumentations as A
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, model_validator
 
-from ml_framework.pipelines import (
+from ml_train_trace.pipelines import (
     DataPipeline,
     PipelineStage,
     StageKind,

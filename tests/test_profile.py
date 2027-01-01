@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ml_framework.profile import (
+from ml_train_trace.profile import (
     DatasetProfile,
     ManifestShapeError,
     ProfilePolicy,

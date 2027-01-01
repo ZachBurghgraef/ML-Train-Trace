@@ -1,6 +1,6 @@
 """The Architecture interface: a network family built for a given input shape.
 
-The only contract the ML Framework sets is shape. An Architecture is built
+The only contract ML Train Trace sets is shape. An Architecture is built
 from the per-example `input_shape` the Data Pipeline outputs and the
 `num_outputs` the Project asks for, and maps (batch, *input_shape) to
 (batch, num_outputs). It declares its `name`, the `unit` it accepts, the
@@ -22,9 +22,9 @@ import lightning as L
 import torch
 from torch import nn
 
-from ml_framework.architectures.search_space import SearchSpace
-from ml_framework.profile import Unit
-from ml_framework.training.components import TrainingComponents
+from ml_train_trace.architectures.search_space import SearchSpace
+from ml_train_trace.profile import Unit
+from ml_train_trace.training.components import TrainingComponents
 
 # Hyperparameters of the training or the data, not the network, that a Search
 # Space may bound too. They are saved with the Architecture's own.
@@ -133,7 +133,7 @@ class Architecture(L.LightningModule, abc.ABC):
 
         Each example has `example_input_shape`, or EXAMPLE_SIZE along every
         axis of `input_rank`. The Architecture contract
-        (`ml_framework.testing.architectures`) builds and runs the network on
+        (`ml_train_trace.testing.architectures`) builds and runs the network on
         it, with no Data Pipeline. The same seed gives the same batch.
         """
         shape = cls.example_input_shape or (EXAMPLE_SIZE,) * cls.input_rank

@@ -1,6 +1,6 @@
 """The Architecture contract: shape in, outputs out, trained with injected components.
 
-The ML Framework fixes only shape. Loss, optimizer and metrics come from the
+ML Train Trace fixes only shape. Loss, optimizer and metrics come from the
 TrainingComponents a Project passes, so these tests inject their own.
 """
 
@@ -12,10 +12,10 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from ml_framework.architectures import Architecture, Choice, SearchSpace
-from ml_framework.architectures.baseline_cnn import BaselineCNN
-from ml_framework.profile import Unit
-from ml_framework.training.components import (
+from ml_train_trace.architectures import Architecture, Choice, SearchSpace
+from ml_train_trace.architectures.baseline_cnn import BaselineCNN
+from ml_train_trace.profile import Unit
+from ml_train_trace.training.components import (
     BINARY_CLASSIFICATION_METRICS,
     Loss,
     TrainingComponents,

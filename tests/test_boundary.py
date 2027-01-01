@@ -1,7 +1,8 @@
-"""The ML Framework never depends on a Project or names a Project's data (ADR 0005).
+"""ML Train Trace never depends on a Project or names a Project's data (ADR 0005).
 
-In the shared workspace a Project package is importable from the ML Framework,
-so these checks read the source instead of relying on the environment.
+A Project package may be installed beside ML Train Trace (in a Project's own
+environment, or while both are checked out together), so these checks read the
+source instead of relying on the environment.
 """
 
 import ast
@@ -12,11 +13,11 @@ import sys
 import tomllib
 
 PACKAGE_ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOURCE = PACKAGE_ROOT / "src" / "ml_framework"
+SOURCE = PACKAGE_ROOT / "src" / "ml_train_trace"
 TESTS = PACKAGE_ROOT / "tests"
 PYPROJECT = tomllib.loads((PACKAGE_ROOT / "pyproject.toml").read_text())
 
-# Words that belong to a Project's domain, never the ML Framework's. Matched as
+# Words that belong to a Project's domain, never ML Train Trace's. Matched as
 # whole words, case-insensitively, so `HorizontalFlip` and `DataFrame` pass.
 FORBIDDEN_WORDS = re.compile(
     r"\b(flip|flips|page_flip|page-flip|frame|frames|recording|recordings)\b",
@@ -47,8 +48,8 @@ def _top_level_imports(path: pathlib.Path) -> set[str]:
 
 
 def _allowed(module: str) -> bool:
-    """Allow the standard library, the ML Framework itself, or a declared dependency."""
-    if module in sys.stdlib_module_names or module == "ml_framework":
+    """Allow the standard library, ML Train Trace itself, or a declared dependency."""
+    if module in sys.stdlib_module_names or module == "ml_train_trace":
         return True
     distributions = importlib.metadata.packages_distributions().get(module, [])
     return any(_requirement_name(d) in DECLARED for d in distributions)
@@ -59,7 +60,7 @@ def _sources() -> list[pathlib.Path]:
 
 
 def _tests() -> list[pathlib.Path]:
-    """Return the ML Framework's tests: they leave with it when it moves out.
+    """Return ML Train Trace's tests, which must not name a Project's data either.
 
     This file is exempt: it has to spell out the forbidden words to find them.
     """
@@ -67,7 +68,7 @@ def _tests() -> list[pathlib.Path]:
     return sorted(p for p in TESTS.rglob("*.py") if p.resolve() != this_file)
 
 
-def test_the_framework_imports_only_the_stdlib_itself_and_declared_dependencies() -> (
+def test_ml_train_trace_imports_only_the_stdlib_itself_and_declared_dependencies() -> (
     None
 ):
     """A Project import, or any undeclared one, fails here."""
@@ -81,7 +82,7 @@ def test_the_framework_imports_only_the_stdlib_itself_and_declared_dependencies(
     assert offending == set()
 
 
-def test_the_framework_source_and_tests_name_no_project_data() -> None:
+def test_ml_train_trace_source_and_tests_name_no_project_data() -> None:
     """No Project words in code, comments, docstrings or test data."""
     offending = [
         f"{path.relative_to(PACKAGE_ROOT)}:{number}: {line.strip()}"
@@ -93,13 +94,13 @@ def test_the_framework_source_and_tests_name_no_project_data() -> None:
     assert offending == []
 
 
-def test_the_framework_pyproject_depends_on_no_project() -> None:
+def test_ml_train_trace_pyproject_depends_on_no_project() -> None:
     """No Project among the dependencies, and no local (path or workspace) sources."""
     sources = PYPROJECT.get("tool", {}).get("uv", {}).get("sources", {})
 
     assert [d for d in DECLARED if FORBIDDEN_WORDS.search(d)] == []
     # Index pins (torch from the CUDA index) are fine; a path or workspace
-    # source would tie the ML Framework to a checkout beside it.
+    # source would tie ML Train Trace to a checkout beside it.
     local = {
         name: src for name, src in sources.items() if {"path", "workspace"} & set(src)
     }

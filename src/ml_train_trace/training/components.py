@@ -1,6 +1,6 @@
 """Training Components: the loss, optimizer and metric set a Project injects.
 
-The ML Framework does not choose how an Architecture is trained. A Project
+ML Train Trace does not choose how an Architecture is trained. A Project
 passes a `TrainingComponents` of its choosing. Each piece is described as JSON
 (name, version, params) and hashed, like a Data Pipeline, so runs can record
 which loss, optimizer and metric set they used and be compared on them.

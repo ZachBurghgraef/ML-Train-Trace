@@ -9,8 +9,8 @@ import textwrap
 import pytest
 from torch import nn
 
-import ml_framework.architectures
-from ml_framework.architectures import (
+import ml_train_trace.architectures
+from ml_train_trace.architectures import (
     Architecture,
     Choice,
     DuplicateArchitectureError,
@@ -20,8 +20,8 @@ from ml_framework.architectures import (
     registry,
     unregistered_architectures,
 )
-from ml_framework.architectures.baseline_cnn import BaselineCNN
-from ml_framework.profile import Unit
+from ml_train_trace.architectures.baseline_cnn import BaselineCNN
+from ml_train_trace.profile import Unit
 
 FAKE_PACKAGE = "fake_architectures"
 
@@ -29,10 +29,10 @@ FAKE_PACKAGE = "fake_architectures"
 TINY = """
 from torch import nn
 
-from ml_framework.architectures import (
+from ml_train_trace.architectures import (
     Architecture, Choice, SearchSpace, register_architecture,
 )
-from ml_framework.profile import Unit
+from ml_train_trace.profile import Unit
 
 
 {decorator}
@@ -194,15 +194,15 @@ def test_two_modules_registering_one_name_fail_the_load(
         load_architectures(package)
 
 
-def test_every_framework_architecture_is_registered() -> None:
-    """Each Architecture the ML Framework ships carries its decorator."""
-    assert unregistered_architectures(ml_framework.architectures) == []
+def test_every_ml_train_trace_architecture_is_registered() -> None:
+    """Each Architecture ML Train Trace ships carries its decorator."""
+    assert unregistered_architectures(ml_train_trace.architectures) == []
 
 
-def test_loading_finds_the_frameworks_architectures_in_a_fresh_interpreter() -> None:
+def test_loading_finds_ml_train_traces_architectures_in_a_fresh_interpreter() -> None:
     """Nothing imported beforehand: load_architectures() still finds BaselineCNN."""
     code = (
-        "from ml_framework.architectures import load_architectures; "
+        "from ml_train_trace.architectures import load_architectures; "
         "print(sorted(load_architectures()))"
     )
 
@@ -213,8 +213,8 @@ def test_loading_finds_the_frameworks_architectures_in_a_fresh_interpreter() -> 
     assert "'baseline_cnn'" in result.stdout
 
 
-def test_the_framework_registry_holds_baseline_cnn() -> None:
-    """Loading the ML Framework's Architectures finds BaselineCNN by its name."""
+def test_ml_train_trace_registry_holds_baseline_cnn() -> None:
+    """Loading ML Train Trace's Architectures finds BaselineCNN by its name."""
     found = load_architectures()
 
     assert found["baseline_cnn"] is BaselineCNN

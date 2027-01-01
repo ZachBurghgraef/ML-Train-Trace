@@ -1,7 +1,7 @@
 [project]
-name = "ml-framework"
+name = "ml-train-trace"
 version = "0.1.0"
-description = "Project-independent machinery for storing data, versioning Dataset Variants and running Experiments"
+description = "Project-independent machinery for storing data, versioning Dataset Variants and running Experiments, with every trained model traceable to its data"
 readme = "README.md"
 requires-python = "==3.12.15"
 dependencies = [
@@ -25,7 +25,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-# Tools for working on the ML Framework itself (tests, lint), not for using it.
+# Tools for working on ML Train Trace itself (tests, lint), not for using it.
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",

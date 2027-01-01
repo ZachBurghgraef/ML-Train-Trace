@@ -1,8 +1,7 @@
-"""Import every ml_framework module, so a module that fails to import fails CI.
+"""Import every ml_train_trace module, so a module that fails to import fails CI.
 
 The modules are found by walking the package, so a new or renamed module gets a
-case with no edit here. (A Project keeps its own copy for its own package;
-this one stays with the ML Framework when it moves to its own repo.)
+case with no edit here. (A Project keeps its own copy for its own package.)
 """
 
 import importlib
@@ -10,9 +9,9 @@ import pkgutil
 
 import pytest
 
-import ml_framework
+import ml_train_trace
 
-PACKAGE = ml_framework.__name__
+PACKAGE = ml_train_trace.__name__
 
 
 def _skip_unimportable(_name: str) -> None:
@@ -24,7 +23,7 @@ MODULES = [
     *(
         module.name
         for module in pkgutil.walk_packages(
-            ml_framework.__path__, prefix=f"{PACKAGE}.", onerror=_skip_unimportable
+            ml_train_trace.__path__, prefix=f"{PACKAGE}.", onerror=_skip_unimportable
         )
     ),
 ]

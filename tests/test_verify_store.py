@@ -1,6 +1,6 @@
 """Scrub an Item Store: re-hash every stored Item and compare it with its name.
 
-Through `verify_store` and through `python -m ml_framework.verify_store`, which
+Through `verify_store` and through `python -m ml_train_trace.verify_store`, which
 CI or a pre-finalize step gates on.
 """
 
@@ -11,15 +11,15 @@ import sys
 
 import pytest
 
-from ml_framework.item_store import store_item
-from ml_framework.testing import (
+from ml_train_trace.item_store import store_item
+from ml_train_trace.testing import (
     quarantine_path,
     quarantined_contents,
     snapshot_files,
     stored_path,
     tamper,
 )
-from ml_framework.verify_store import StoreReport, main, verify_store
+from ml_train_trace.verify_store import StoreReport, main, verify_store
 
 # Expected values from `printf '<content>' | sha256sum`.
 ITEM_ONE = "1d79a1e5b5dea3c32539506612ed38557a4a855687c8e3c31a395efc9273a738"
@@ -378,14 +378,14 @@ def test_orphans_are_reported_but_pass(
 
 
 def _run_module(*args: str) -> subprocess.CompletedProcess[str]:
-    """Run `python -m ml_framework.verify_store` with the test's own interpreter."""
-    command = [sys.executable, "-m", "ml_framework.verify_store", *args]
+    """Run `python -m ml_train_trace.verify_store` with the test's own interpreter."""
+    command = [sys.executable, "-m", "ml_train_trace.verify_store", *args]
     # Our own module and test-made paths, no shell: nothing untrusted is run.
     return subprocess.run(command, capture_output=True, text=True, check=False)  # noqa: S603
 
 
 def test_runs_as_a_module(store_root: pathlib.Path) -> None:
-    """`python -m ml_framework.verify_store` runs `main` and exits with its status."""
+    """`python -m ml_train_trace.verify_store` runs `main` and exits with its status."""
     stored_path(store_root, ITEM_ONE, ".jpg").unlink()
     manifest = _write_manifest(store_root.parent / "manifest.csv", [ITEM_ONE])
 
@@ -525,7 +525,7 @@ def test_a_file_vanishing_during_the_scrub_is_not_a_usage_error(
         """Fail the way the scrub would if a file vanished under it."""
         raise FileNotFoundError(2, "No such file or directory", "vanished.jpg")
 
-    monkeypatch.setattr("ml_framework.verify_store.verify_store", a_file_vanishes)
+    monkeypatch.setattr("ml_train_trace.verify_store.verify_store", a_file_vanishes)
 
     with pytest.raises(FileNotFoundError, match=r"vanished\.jpg"):
         main([str(store_root)])

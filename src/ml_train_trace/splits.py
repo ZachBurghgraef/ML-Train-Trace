@@ -25,8 +25,8 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
-from ml_framework.manifest import canonical_order, effective_groups, leaking_groups
-from ml_framework.profile import SetName, SplitStrategy
+from ml_train_trace.manifest import canonical_order, effective_groups, leaking_groups
+from ml_train_trace.profile import SetName, SplitStrategy
 
 
 class LeakingSplitError(ValueError):

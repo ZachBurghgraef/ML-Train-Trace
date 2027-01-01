@@ -35,10 +35,10 @@ from pydantic import (
     model_validator,
 )
 
-from ml_framework.datasets import LazyImageDataset
-from ml_framework.item_store import find_item, write_durably
-from ml_framework.manifest import effective_groups, manifest_hash, manifest_schema
-from ml_framework.profile import (
+from ml_train_trace.datasets import LazyImageDataset
+from ml_train_trace.item_store import find_item, write_durably
+from ml_train_trace.manifest import effective_groups, manifest_hash, manifest_schema
+from ml_train_trace.profile import (
     DatasetProfile,
     ProfilePolicy,
     SetName,
@@ -46,10 +46,10 @@ from ml_framework.profile import (
     Unit,
     profile_dataset,
 )
-from ml_framework.project_store import ProjectStore
-from ml_framework.splits import draw_folds, draw_split
-from ml_framework.tracking import terminating
-from ml_framework.validation_plan import recommendation, split_problems
+from ml_train_trace.project_store import ProjectStore
+from ml_train_trace.splits import draw_folds, draw_split
+from ml_train_trace.tracking import terminating
+from ml_train_trace.validation_plan import recommendation, split_problems
 
 DATASETS_EXPERIMENT = "datasets"
 RUN_TYPE = "dataset"

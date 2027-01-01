@@ -3,7 +3,7 @@
 import optuna
 import pytest
 
-from ml_framework.architectures import Choice, FloatRange, SearchSpace
+from ml_train_trace.architectures import Choice, FloatRange, SearchSpace
 
 LEARNING_RATE = FloatRange(1e-5, 1e-2, log=True)
 DROPOUT_RATE = FloatRange(0.2, 0.6)

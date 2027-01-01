@@ -5,7 +5,7 @@ import json
 import pytest
 import torch
 
-from ml_framework.training.components import (
+from ml_train_trace.training.components import (
     BINARY_CLASSIFICATION_METRICS,
     Loss,
     TrainingComponents,

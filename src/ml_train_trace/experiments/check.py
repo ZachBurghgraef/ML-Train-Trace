@@ -16,12 +16,12 @@ from typing import Any
 import torch
 from mlflow.exceptions import MlflowException
 
-from ml_framework.architectures import Choice
-from ml_framework.experiments.declaration import ExperimentDeclaration
-from ml_framework.pipelines import BuiltPipeline
-from ml_framework.profile import SetName
-from ml_framework.project_store import ProjectStore
-from ml_framework.variants import VariantStoreError, load_variant
+from ml_train_trace.architectures import Choice
+from ml_train_trace.experiments.declaration import ExperimentDeclaration
+from ml_train_trace.pipelines import BuiltPipeline
+from ml_train_trace.profile import SetName
+from ml_train_trace.project_store import ProjectStore
+from ml_train_trace.variants import VariantStoreError, load_variant
 
 
 class CheckError(RuntimeError):

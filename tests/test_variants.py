@@ -13,19 +13,19 @@ from mlflow import MlflowClient
 from mlflow.data.dataset_source_registry import get_dataset_source_from_json
 from pydantic import ValidationError
 
-from ml_framework.item_store import MissingItemError, store_item
-from ml_framework.manifest import manifest_hash
-from ml_framework.profile import (
+from ml_train_trace.item_store import MissingItemError, store_item
+from ml_train_trace.manifest import manifest_hash
+from ml_train_trace.profile import (
     ProfilePolicy,
     SetName,
     SplitStrategy,
     StrategyFallback,
     Unit,
 )
-from ml_framework.project_store import ProjectStore
-from ml_framework.splits import LeakingSplitError
-from ml_framework.testing import write_noise_images
-from ml_framework.variants import (
+from ml_train_trace.project_store import ProjectStore
+from ml_train_trace.splits import LeakingSplitError
+from ml_train_trace.testing import write_noise_images
+from ml_train_trace.variants import (
     DatasetVariant,
     FinalizedVariantError,
     UnviableStrategyError,

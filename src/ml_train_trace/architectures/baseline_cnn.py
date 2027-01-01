@@ -4,10 +4,10 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from ml_framework.architectures.base import Architecture
-from ml_framework.architectures.registry import register_architecture
-from ml_framework.architectures.search_space import Choice, FloatRange, SearchSpace
-from ml_framework.profile import Unit
+from ml_train_trace.architectures.base import Architecture
+from ml_train_trace.architectures.registry import register_architecture
+from ml_train_trace.architectures.search_space import Choice, FloatRange, SearchSpace
+from ml_train_trace.profile import Unit
 
 CONV_CHANNELS = (16, 32, 64)
 POOLED_SIZE = (8, 8)

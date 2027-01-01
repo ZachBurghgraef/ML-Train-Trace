@@ -1,6 +1,6 @@
 """Where one Project keeps its MLflow and Optuna stores and Manifests (ADR 0003).
 
-The ML Framework has no default location: a Project names the root, such as
+ML Train Trace has no default location: a Project names the root, such as
 `outputs/projects/<project>/`, and everything below it is laid out here.
 """
 

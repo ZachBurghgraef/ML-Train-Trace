@@ -6,14 +6,14 @@ import stat
 
 import pytest
 
-from ml_framework.item_store import (
+from ml_train_trace.item_store import (
     MissingItemError,
     ShardNotAFolderError,
     find_item,
     quarantine,
     store_item,
 )
-from ml_framework.testing import (
+from ml_train_trace.testing import (
     quarantine_path,
     quarantined_contents,
     snapshot_files,

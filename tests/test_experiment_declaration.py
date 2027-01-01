@@ -15,7 +15,7 @@ import pytest
 from pydantic import ValidationError
 from torch import nn
 
-from ml_framework.architectures import (
+from ml_train_trace.architectures import (
     ARCHITECTURES,
     Architecture,
     Choice,
@@ -23,7 +23,7 @@ from ml_framework.architectures import (
     SearchSpace,
     load_architectures,
 )
-from ml_framework.experiments import (
+from ml_train_trace.experiments import (
     AugmentationStage,
     ChoiceBounds,
     CrossValidation,
@@ -41,15 +41,15 @@ from ml_framework.experiments import (
     load_declaration,
     metric_choice,
 )
-from ml_framework.item_store import store_item
-from ml_framework.profile import SetName, SplitStrategy, Unit
-from ml_framework.project_store import ProjectStore
-from ml_framework.testing import write_noise_images
-from ml_framework.training.components import (
+from ml_train_trace.item_store import store_item
+from ml_train_trace.profile import SetName, SplitStrategy, Unit
+from ml_train_trace.project_store import ProjectStore
+from ml_train_trace.testing import write_noise_images
+from ml_train_trace.training.components import (
     BINARY_CLASSIFICATION_METRICS,
     binary_classification_metrics,
 )
-from ml_framework.variants import DatasetVariant, VariantSpec
+from ml_train_trace.variants import DatasetVariant, VariantSpec
 
 RUN_ID = "0123456789abcdef0123456789abcdef"
 SEVENTY_TEN_TWENTY = SplitStrategy(
@@ -353,7 +353,7 @@ def test_an_unknown_transform_is_rejected() -> None:
         AugmentationStage(transform="Wobble")
 
 
-def test_the_declared_pipeline_builds_the_framework_stages() -> None:
+def test_the_declared_pipeline_builds_ml_train_trace_stages() -> None:
     """The stages, in order, with the declared params."""
     pipeline = _pipeline().build()
 
@@ -426,7 +426,7 @@ def test_load_declaration_runs_the_file(tmp_path: pathlib.Path) -> None:
     path = tmp_path / "declared.py"
     declared = _declare().model_dump_json()
     path.write_text(
-        "from ml_framework.experiments import ExperimentDeclaration\n"
+        "from ml_train_trace.experiments import ExperimentDeclaration\n"
         f"EXPERIMENT = ExperimentDeclaration.model_validate_json({declared!r})\n"
     )
 
